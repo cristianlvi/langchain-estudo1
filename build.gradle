@@ -25,6 +25,19 @@ dependencies {
 	testCompileOnly 'org.projectlombok:lombok'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testAnnotationProcessor 'org.projectlombok:lombok'
+
+	// OpenAI
+	implementation("com.openai:openai-java:5.12.1")
+
+	// LangChain4j
+	// Source: https://mvnrepository.com/artifact/dev.langchain4j/langchain4j
+	implementation("dev.langchain4j:langchain4j:1.25.0")
+
+	implementation 'dev.langchain4j:langchain4j-open-ai-spring-boot4-starter:1.25.0-beta35'
+
+	implementation("dev.langchain4j:langchain4j-open-ai")
+//	implementation("dev.langchain4j:langchain4j-agentic-patterns")
+
 }
 
 tasks.named('test') {

@@ -1,3 +1,8 @@
+server:
+  port: 8080
 spring:
   application:
     name: langchain
+
+openapi:
+  token: ${TOKEN_API:token}

@@ -10,19 +10,11 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api")
 public class ApiTesteController {
 
-    private final OrdersTools ordersTools;
     private final SupportAgent supportAgent;
 
-    public ApiTesteController(OrdersTools ordersTools, SupportAgent supportAgent) {
-        this.ordersTools = ordersTools;
+    public ApiTesteController(SupportAgent supportAgent) {
         this.supportAgent = supportAgent;
     }
-
-    @GetMapping("/{orderId}")
-    public ResponseEntity<String> getOrderStatus(@PathVariable String orderId){
-        return ResponseEntity.ok(ordersTools.getOrderStatus(orderId));
-    }
-
 
     @GetMapping(value = "/pergunta", consumes = MediaType.TEXT_PLAIN_VALUE)
     public ResponseEntity<String> getPergunta(@RequestBody String message){
